@@ -1,0 +1,16 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Chrome Extension packaging / secrets
+*.crx
+*.pem
+*.zip
+.env
+.env.*
+
+# Dependencies / logs
+node_modules/
+*.log

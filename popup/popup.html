@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vacuuuum</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img id="brandIcon" src="../icons/icon-48.png" alt="vacuuuum" class="brand-icon">
+      <div class="brand-text">
+        <h1 class="title">vacuuuum</h1>
+        <span class="subtitle">IMAGE VORTEX</span>
+      </div>
+    </div>
+    <button id="rescanBtn" type="button" class="btn btn-secondary">再スキャン</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tabCrawl" type="button" class="tab active" role="tab" aria-selected="true">
+      エントリ吸引（推奨）
+    </button>
+    <button id="tabThumb" type="button" class="tab" role="tab" aria-selected="false">
+      サムネ吸引
+    </button>
+  </nav>
+
+  <section class="card-box">
+    <label class="field">
+      <span class="field-label">保存フォルダ名（ダウンロード配下）</span>
+      <input id="folderInput" type="text" class="input" placeholder="vacuuuum">
+    </label>
+  </section>
+
+  <!-- エントリ吸引モード -->
+  <section id="crawlPanel" class="panel">
+    <div class="card-box">
+      <div class="row">
+        <label class="field field-inline">
+          <span class="field-label">最大件数</span>
+          <input id="maxEntriesInput" type="number" class="input input-small" value="20" min="1" max="100" step="1">
+        </label>
+
+        <label class="field field-inline">
+          <span class="field-label">待機秒数</span>
+          <input id="delaySecInput" type="number" class="input input-small" value="2.0" min="1.0" max="10.0" step="0.5">
+        </label>
+      </div>
+
+      <label class="checkbox-label">
+        <input id="includeReelsCheck" type="checkbox">
+        <span>リール（/reel/）のカバー画像も対象にする</span>
+      </label>
+
+      <label class="checkbox-label">
+        <input id="markProcessedCheck" type="checkbox">
+        <span>対応済みエントリに「済」マークを表示</span>
+      </label>
+
+      <p class="hint">
+        各投稿モーダルを順番に開き、カルーセルを含む元画像を吸い込みます。処理済みのエントリは次回自動でスキップされます。
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <span id="entryCountText" class="count-text">未処理 0 件</span>
+      <button id="clearProcessedBtn" type="button" class="btn-link">済履歴をリセット</button>
+    </div>
+
+    <p id="crawlStatusMessage" class="status" role="status"></p>
+
+    <div class="footer footer-gap">
+      <button id="startCrawlBtn" type="button" class="btn btn-primary" disabled>
+        吸引スタート
+      </button>
+      <button id="stopCrawlBtn" type="button" class="btn btn-danger hidden">
+        吸引を停止
+      </button>
+    </div>
+  </section>
+
+  <!-- サムネ吸引モード -->
+  <section id="thumbPanel" class="panel hidden">
+    <div class="card-box">
+      <div class="row">
+        <label class="field field-inline">
+          <span class="field-label">最小サイズ (px)</span>
+          <input id="minSizeInput" type="number" class="input input-small" value="180" min="50" max="2000" step="10">
+        </label>
+
+        <label class="checkbox-label">
+          <input id="excludeHeaderCheck" type="checkbox" checked>
+          <span>ヘッダー画像を除外</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <span id="countText" class="count-text">0 件検出</span>
+      <button id="toggleAllBtn" type="button" class="btn-link" disabled>すべて解除</button>
+    </div>
+
+    <p id="statusMessage" class="status" role="status"></p>
+
+    <section id="grid" class="grid" aria-label="検出した画像一覧"></section>
+
+    <div class="footer">
+      <button id="downloadBtn" type="button" class="btn btn-primary" disabled>
+        選択画像を吸引
+      </button>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
